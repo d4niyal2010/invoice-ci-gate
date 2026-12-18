@@ -1,7 +1,7 @@
 import unittest
 from invoice import invoice_total
 
-class InvoiceTest(unittest,TestCase):
+class InvoiceTest(unittest.TestCase):
     def test_discount_before_tax(self):
          self.assertEqual(str(invoice_total(2, 50, 10, 20)), "108.00")
     def test_full_discount(self):
