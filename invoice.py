@@ -12,6 +12,6 @@ def invoice_total(quantity, unit_price, discount_pct, tax_pct):
     if not 0 <= discount_pct <= 100:
         raise ValueError("discount must be between 0 and 100")
 
-    discounted = quantity * unit_price * (1 - discount_pct / 100 )
+    discounted = quantity * unit_price * (1 + discount_pct / 100 )
     total = discounted * (1 + tax_pct / 100)
     return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
